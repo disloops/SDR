@@ -350,6 +350,10 @@ dist
 .pnp.*
 
 # SDR specific
+local-notes.txt
+chirp/*.img
+chirp/*.py
+*.img
 *.wav
 *.mp3
 *.flac

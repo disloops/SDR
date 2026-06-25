@@ -20,6 +20,36 @@ RTL-SDR v4 Setup Notes
 # - 70cm (430MHz to 450MHz)
 # Test frequency on Baofeng UV-5R: 162.550 MHz (NOAA Weather Radio)
 
+--> Baofeng UV-5R (CHIRP)
+# Radio: Baofeng UV-5R
+# CHIRP binary: chirpw (apt package chirp)
+# Config in repo: chirp/uv5r-local-scan.csv
+# Programming cable: USB Kenwood-style 2-pin (speaker-mic port)
+# One-time: sudo usermod -aG dialout $USER then log out/in (or reboot). Cable is /dev/ttyUSB0.
+# Until you log out/in: sg dialout -c "python3 chirp/program-uv5r.py --upload-only"
+
+# Install
+sudo apt install chirp
+
+# Program
+# 1. Radio on, volume up, connect USB cable
+# 2. chirpw
+# 3. Radio -> Download From Radio (UV-5R, /dev/ttyUSB0)
+# 4. UV-5R tab: File -> Import from file -> uv5r-local-scan.csv -> Import
+#    Or: python3 chirp/program-uv5r.py (clears slots 41-127; needs cable on /dev/ttyUSB0)
+# 5. UV-5R tab: Edit -> Select All -> Properties -> Power -> High
+# 6. Radio -> Upload To Radio
+
+# On the radio (scan)
+# Channel mode (MR), not VFO: tap VFO/MR until the display shows a channel number (000), not a frequency
+# Long press SCAN (*) to start; scans loc 1-40 (0 NOAA skipped; no 41-127 junk)
+# When something breaks squelch, scan stops on that channel; long press * again to resume
+# Short press * in VFO toggles reverse (R); in MR it may not start scan on all firmware
+# Sanity check: NOAA-WX 162.550, then ETColl 463.600 (DCS 243), FIRE 462.775 (114.8 PL)
+# Menu: SQL 3-5, STEP 12.5K, VOX OFF, TDR OFF, APO OFF
+
+# Region: Elizabethtown PA, Lancaster County. CSV = NOAA, GMRS/FRS/MURS, NS/Amtrak railroad, local business and analog public-safety. LCWC P25 trunk = SDRTrunk, not Baofeng. Freq research notes (not in repo): local-notes.txt
+
 --> Replication commands
 # 1. Install RTL-SDR and dependencies
 sudo apt update
