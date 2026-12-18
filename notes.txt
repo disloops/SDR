@@ -96,13 +96,13 @@ ln -s sdr-trunk-linux-x86_64-v0.6.1 sdrtrunk
 
 --> K3IR Broadcasts
 Daily @ 9AM: 145.230 MHz K3IR
-Nightly @ 7PM: 145.230 MHz K3IR
 Tues @ 9PM: 145.230 MHz K3IR
 Sat @ 8:30 PM - 146.580 MHz K3IR
 
 --> Other Regional Nets
 Daily @ 9:00 AM ET - Morning Grind (K3IR) - 145.230 MHz (118.8 Hz)
-Daily @ 7:45 PM ET - Lancaster County Welfare Net - 147.150 MHz (118.8 Hz)
+Daily @ 7:00 PM ET - Blue Mountain Group (W3ND) - 145.470 MHz (123.0 Hz)
+Daily @ 7:45 PM ET - Lancaster County Welfare Net - 147.015 MHz (118.8 Hz)
 Monday @ 8:30 PM ET - York ARES/RACES - 146.970 MHz (123.0 Hz)
 Monday @ 9:00 PM ET - QCWA (W3BN Reading Club Repeater) - 146.910 MHz (131.8 Hz)
 Monday @ 9:00 PM ET - W3XP 2m (Ephrata Area Repeater Soc.) - 145.450 MHz (100.0 Hz)
@@ -116,7 +116,7 @@ Wednesday @ 7:30 PM ET - K3ZMC (Pottstown Area Amateur Radio Club) - 147.210 MHz
 Wednesday @ 9:00 PM ET - Central PA SKYWARN (W3ND) - 145.110 MHz (131.8 Hz)
 Wednesday @ 9:00 PM ET - W3RRR (Red Rose Repeater Soc.) - 147.015 MHz (118.8 Hz)
 Thursday @ 8:30 PM ET - W3WAN MADXRA - 146.925 MHz (74.4 Hz)
-Thursday @ 9:00 PM ET - W3AD (Lancaster Radio Transmitting Assn.) - 145.390 MHz (118.8 Hz)
+Thursday @ 9:00 PM ET - W3AD (Lancaster Radio Transmitting Society) - 145.390 MHz (118.8 Hz)
 Friday @ 8:00 PM ET - W3BN (Reading Radio Club) - 146.910 MHz (131.8 Hz)
 Friday @ 8:00 PM ET - N3SLC (State Line Radio Club) - 145.250 MHz (114.8 Hz)
 Saturday @ 8:00 PM ET - KX3B - 146.745 MHz (114.8 Hz)
