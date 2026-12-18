@@ -5,7 +5,8 @@ RTL-SDR v4 Setup Notes
 # SDRTrunk Location: ~/SDRTrunk/
 # SDRTrunk Startup: cd ~/SDRTrunk && ./sdr-trunk-linux-x86_64-v0.6.1/bin/sdr-trunk
 # SDRTrunk Alias: sdrtrunk (added to ~/.bash_aliases)
-# SDRTrunk Config Location: ~/SDRTrunk/ (copied to repo in sdrtrunk/)
+# SDRTrunk Config Location: ~/SDRTrunk/ (settings, logs, tuner config)
+# SDRTrunk Playlist: SDRTrunk opens sdrtrunk/lanc_daup_public.xml straight from this repo (Playlist Editor > Playlists), so its saves land here. If the repo folder moves, point SDRTrunk at the new path. Before each save it copies the old file to a .backup next to it (gitignored).
 
 # SDR++ Location: /usr/bin/sdrpp (system-wide install)
 # SDR++ Startup: sdrpp
@@ -36,7 +37,7 @@ sudo apt install chirp
 # 2. chirpw
 # 3. Radio -> Download From Radio (UV-5R, /dev/ttyUSB0)
 # 4. UV-5R tab: File -> Import from file -> uv5r-local-scan.csv -> Import
-#    Or: python3 chirp/program-uv5r.py (clears slots 41-127; needs cable on /dev/ttyUSB0)
+#    Or: python3 chirp/program-uv5r.py (local only, not in repo; clears slots 41-127; needs cable on /dev/ttyUSB0)
 # 5. UV-5R tab: Edit -> Select All -> Properties -> Power -> High
 # 6. Radio -> Upload To Radio
 
@@ -49,6 +50,12 @@ sudo apt install chirp
 # Menu: SQL 3-5, STEP 12.5K, VOX OFF, TDR OFF, APO OFF
 
 # Region: Elizabethtown PA, Lancaster County. CSV = NOAA, GMRS/FRS/MURS, NS/Amtrak railroad, local business and analog public-safety. LCWC P25 trunk = SDRTrunk, not Baofeng. Freq research notes (not in repo): local-notes.txt
+
+# Stock vs custom config: CHIRP's stock "US FRS and GMRS Channels" has the FRS/GMRS simplex channels plus 8 GMRS repeater pairs (+5 MHz), a mix of FM and NFM, and no tones turned on (the 88.5 in its tone columns is a placeholder). Our uv5r-local-scan.csv is a receive scan of local channels: only ETColl squelches on a code (DCS 243); the Tone rows set a transmit tone only, so they still open on any signal.
+# The UV-5R is not FCC-certified for FRS/GMRS, so use it on those channels to listen only.
+# CHIRP's stock band plans live at /usr/lib/python3/dist-packages/chirp/stock_configs/ (in chirpw: File > Open stock config).
+# CSV tone columns: a blank rToneFreq breaks File > Open; put 88.5,88.5 placeholders on no-tone rows, and PL rows use Tone,<pl>,<pl>.
+# UV-5R power tab only accepts a High/Low dropdown; a CSV value like 50W is just a placeholder, not a real setting.
 
 --> Replication commands
 # 1. Install RTL-SDR and dependencies
@@ -79,6 +86,7 @@ ln -s sdr-trunk-linux-x86_64-v0.6.1 sdrtrunk
 #   - Sample Rate: 2.4 MSPS
 #   - Gain: 25-30 dB (reduces heat)
 #   - PPM: 0 (adjust if needed)
+# CB channel 19 = 27.185 MHz, AM mode, 8 kHz bandwidth (bump to 10 kHz if it sounds muffled).
 
 --> SDR++ Configuration Transfer
 # To transfer frequency bookmarks to a new machine:
@@ -87,8 +95,8 @@ ln -s sdr-trunk-linux-x86_64-v0.6.1 sdrtrunk
 # 3. Contains 30 amateur radio frequencies from Lancaster & Dauphin Counties
 
 --> K3IR Broadcasts
-Daily @ 9AM: 145:230 MHz K3IR
-Nightly @ 7PM: 145:230 MHz K3IR
+Daily @ 9AM: 145.230 MHz K3IR
+Nightly @ 7PM: 145.230 MHz K3IR
 Tues @ 9PM: 145.230 MHz K3IR
 Sat @ 8:30 PM - 146.580 MHz K3IR
 
@@ -120,7 +128,7 @@ Sunday @ 8:00 PM ET - W3WAN - 146.925 MHz (74.4 Hz)
 --> Non-Local HF Nets
 Weekdays @ 7:30 AM ET - East CARS - 7.255 MHz
 Weekends @ 8:00 AM ET - East CARS - 7.255 MHz
-Weekdays @ 7:15 AM ET - Southern Cross DX Net - 14.238.5 MHz
+Weekdays @ 7:15 AM ET - Southern Cross DX Net - 14.2385 MHz
 Daily (not Sundays) @ 18:00 UTC - 10-10 International Net - 28.380 MHz
 Daily @ 20:00 UTC - 247 DX Net - 14.247 MHz
 Daily @ 5:00 PM ET - Eastern PA Phone/Traffic Net - 3.918 MHz
